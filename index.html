@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Free Water Bolivia | Publicidad Líquida</title>
+<style>
+  :root{
+    --navy: #0A192F;
+    --navy-soft: #112640;
+    --blue-mid: #1565C0;
+    --blue-light: #4FC3F7;
+    --cyan: #7FDBFF;
+    --ice: #EAF6FC;
+    --white: #FFFFFF;
+    --ink-soft: #5B7083;
+    --success: #2ECC71;
+    --gold: #F4B400;
+    --radius-lg: 22px;
+    --radius-md: 14px;
+    --radius-sm: 8px;
+    --shadow: 0 10px 30px rgba(10,25,47,0.12);
+  }
+
+  *{box-sizing:border-box; -webkit-tap-highlight-color: transparent;}
+
+  html,body{
+    margin:0; padding:0;
+    background: var(--ice);
+    font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+    color: var(--navy);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body{
+    display:flex;
+    justify-content:center;
+  }
+
+  .app{
+    width:100%;
+    max-width:460px;
+    min-height:100vh;
+    background: var(--white);
+    position:relative;
+    overflow-x:hidden;
+    box-shadow: var(--shadow);
+  }
+
+  /* ===== Decorative water wave background ===== */
+  .wave-bg{
+    position:absolute;
+    top:0; left:0; right:0;
+    height:340px;
+    background: linear-gradient(160deg, var(--navy) 0%, var(--blue-mid) 62%, var(--blue-light) 100%);
+    z-index:0;
+    clip-path: path('M0,0 L460,0 L460,260 C 360,320 100,300 0,260 Z');
+  }
+  @supports not (clip-path: path('M0 0')){
+    .wave-bg{ border-bottom-left-radius: 50% 60px; border-bottom-right-radius: 50% 60px; height:300px;}
+  }
+
+  .droplet-icon{
+    display:inline-block;
+    width:1em; height:1em;
+    vertical-align:-0.12em;
+  }
+
+  /* ===== HERO ===== */
+  .hero{
+    position:relative;
+    z-index:1;
+    padding: 26px 20px 10px;
+    color: var(--white);
+  }
+
+  .brand-row{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin-bottom: 22px;
+  }
+
+  .brand{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    font-weight:700;
+    font-size:15px;
+    letter-spacing:0.3px;
+  }
+
+  .brand-logo{
+    width:30px; height:30px;
+    border-radius:50%;
+    background: radial-gradient(circle at 30% 30%, var(--cyan), var(--blue-mid));
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:16px;
+    box-shadow: inset 0 0 6px rgba(255,255,255,0.5);
+  }
+
+  .status-pill{
+    font-size:10.5px;
+    background: rgba(255,255,255,0.14);
+    border: 1px solid rgba(255,255,255,0.35);
+    padding:5px 10px;
+    border-radius:20px;
+    display:flex;
+    align-items:center;
+    gap:5px;
+  }
+  .status-pill .dot{
+    width:6px;height:6px;border-radius:50%;
+    background: var(--success);
+    box-shadow: 0 0 6px var(--success);
+    animation: pulse 1.6s infinite;
+  }
+  @keyframes pulse{
+    0%,100%{opacity:1;}
+    50%{opacity:0.35;}
+  }
+
+  .hero-title{
+    font-size: 23px;
+    line-height:1.3;
+    font-weight:800;
+    margin: 4px 0 6px;
+    max-width: 300px;
+  }
+  .hero-sub{
+    font-size:12.5px;
+    color: rgba(255,255,255,0.75);
+    margin-bottom: 18px;
+  }
+
+  /* Sponsor Card */
+  .sponsor-card{
+    background: rgba(255,255,255,0.96);
+    color: var(--navy);
+    border-radius: var(--radius-lg);
+    padding: 16px;
+    box-shadow: 0 14px 34px rgba(0,0,0,0.18);
+    position:relative;
+  }
+
+  .sponsor-top{
+    display:flex;
+    align-items:center;
+    gap:12px;
+  }
+
+  .sponsor-logo{
+    width:46px; height:46px;
+    border-radius:12px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-weight:800;
+    font-size:14px;
+    color:#fff;
+    flex-shrink:0;
+  }
+
+  .sponsor-info small{
+    display:block;
+    color: var(--ink-soft);
+    font-size:10.5px;
+    text-transform:uppercase;
+    letter-spacing:0.5px;
+    margin-bottom:2px;
+  }
+  .sponsor-info strong{
+    font-size:14.5px;
+    line-height:1.35;
+  }
+
+  .donation-line{
+    margin-top:12px;
+    background: linear-gradient(90deg, #E9F7EF, #F3FCF6);
+    border: 1px dashed #B7E4C7;
+    border-radius: var(--radius-sm);
+    padding: 9px 10px;
+    font-size:12px;
+    color:#1E7A46;
+    font-weight:600;
+    display:flex;
+    align-items:center;
+    gap:7px;
+  }
+
+  .progress-wrap{
+    margin-top:14px;
+  }
+  .progress-labels{
+    display:flex;
+    justify-content:space-between;
+    font-size:11px;
+    color: var(--ink-soft);
+    margin-bottom:6px;
+  }
+  .progress-labels b{color:var(--navy); font-variant-numeric: tabular-nums;}
+  .progress-track{
+    width:100%;
+    height:9px;
+    background:#E4EEF5;
+    border-radius:10px;
+    overflow:hidden;
+  }
+  .progress-fill{
+    height:100%;
+    border-radius:10px;
+    background: linear-gradient(90deg, var(--blue-mid), var(--blue-light));
+    transition: width 0.6s ease;
+  }
+  .progress-foot{
+    margin-top:6px;
+    font-size:10px;
+    color:#8CA0B3;
+    display:flex;
+    align-items:center;
+    gap:5px;
+  }
+
+  /* ===== MAIN CONTENT ===== */
+  .content{
+    position:relative;
+    z-index:1;
+    padding: 20px 20px 30px;
+    margin-top:6px;
+  }
+
+  .section-label{
+    font-size:11px;
+    font-weight:700;
+    letter-spacing:1.2px;
+    text-transform:uppercase;
+    color: var(--blue-mid);
+    margin: 26px 0 4px;
+  }
+  .section-title{
+    font-size:19px;
+    font-weight:800;
+    color:var(--navy);
+    margin: 0 0 14px;
+  }
+
+  /* Tabs */
+  .tabs{
+    display:flex;
+    gap:8px;
+    margin-bottom:16px;
+  }
+  .tab{
+    flex:1;
+    text-align:center;
+    padding:10px 4px;
+    border-radius: var(--radius-sm);
+    background:#F1F6FA;
+    border:1.5px solid transparent;
+    font-size:11.5px;
+    font-weight:700;
+    color: var(--ink-soft);
+    cursor:pointer;
+    transition: all 0.2s ease;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:4px;
+  }
+  .tab .tab-icon{ font-size:17px; }
+  .tab.active{
+    background: linear-gradient(135deg, var(--blue-mid), var(--blue-light));
+    color:#fff;
+    border-color: var(--blue-mid);
+    box-shadow: 0 6px 14px rgba(21,101,192,0.3);
+  }
+
+  /* Coupon Ticket */
+  .ticket{
+    position:relative;
+    background: var(--white);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow);
+    padding:0;
+    overflow:hidden;
+    border: 1px solid #E6EEF3;
+  }
+  .ticket-top{
+    padding: 18px 18px 16px;
+    background: linear-gradient(135deg, var(--navy), var(--navy-soft));
+    color:#fff;
+    position:relative;
+  }
+  .ticket-eyebrow{
+    font-size:10px;
+    letter-spacing:1.5px;
+    text-transform:uppercase;
+    color: var(--cyan);
+    font-weight:700;
+    margin-bottom:6px;
+  }
+  .ticket-merchant{
+    font-size:16px;
+    font-weight:800;
+    margin-bottom:4px;
+  }
+  .ticket-benefit{
+    font-size: 13.5px;
+    color: rgba(255,255,255,0.85);
+    line-height:1.4;
+  }
+  .ticket-perforation{
+    position:relative;
+    height:22px;
+    background: transparent;
+  }
+  .ticket-perforation::before{
+    content:'';
+    position:absolute;
+    top:-11px; left:-11px;
+    width:22px; height:22px;
+    background: var(--ice);
+    border-radius:50%;
+  }
+  .ticket-perforation::after{
+    content:'';
+    position:absolute;
+    top:-11px; right:-11px;
+    width:22px; height:22px;
+    background: var(--ice);
+    border-radius:50%;
+  }
+  .dashed-line{
+    border-top: 2px dashed #CBD9E2;
+    margin: 0 20px;
+  }
+
+  .ticket-bottom{
+    padding: 16px 18px 20px;
+  }
+
+  .barcode{
+    display:flex;
+    align-items:flex-end;
+    gap:2px;
+    height:38px;
+    margin-bottom:10px;
+  }
+  .barcode span{
+    background: var(--navy);
+    display:inline-block;
+    width:2px;
+  }
+
+  .code-row{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin-bottom:14px;
+  }
+  .code-value{
+    font-family: 'Courier New', monospace;
+    font-weight:800;
+    font-size:15px;
+    letter-spacing:1px;
+    color: var(--navy);
+  }
+  .code-tag{
+    font-size:9.5px;
+    color: var(--ink-soft);
+    text-transform:uppercase;
+    letter-spacing:0.5px;
+  }
+
+  .btn{
+    width:100%;
+    padding:13px;
+    border-radius: 30px;
+    border:none;
+    font-size:14px;
+    font-weight:700;
+    cursor:pointer;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .btn-primary{
+    background: linear-gradient(135deg, var(--blue-mid), var(--blue-light));
+    color:#fff;
+    box-shadow: 0 8px 18px rgba(21,101,192,0.35);
+  }
+  .btn-primary:active{ transform: scale(0.97); }
+  .btn-primary.copied{
+    background: linear-gradient(135deg, #2ECC71, #58D68D);
+    box-shadow: 0 8px 18px rgba(46,204,113,0.35);
+  }
+
+  .validity-note{
+    text-align:center;
+    font-size:10.5px;
+    color:#9AACBC;
+    margin-top:10px;
+  }
+
+  /* ===== TRUST / REGULATORY ===== */
+  .trust-card{
+    background: var(--navy);
+    border-radius: var(--radius-lg);
+    padding:20px 18px;
+    color:#fff;
+    margin-top:8px;
+  }
+  .trust-title{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    font-size:14px;
+    font-weight:800;
+    margin-bottom:14px;
+  }
+  .trust-row{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    padding:10px 0;
+    border-bottom:1px solid rgba(255,255,255,0.09);
+    font-size:12px;
+    gap:10px;
+  }
+  .trust-row:last-of-type{border-bottom:none;}
+  .trust-row .k{ color: rgba(255,255,255,0.55); flex-shrink:0; }
+  .trust-row .v{ color:#fff; font-weight:600; text-align:right; }
+
+  .badge-row{
+    display:flex;
+    gap:8px;
+    margin-top:14px;
+  }
+  .badge{
+    flex:1;
+    background: rgba(255,255,255,0.08);
+    border:1px solid rgba(255,255,255,0.18);
+    border-radius: var(--radius-sm);
+    padding:10px 8px;
+    text-align:center;
+    font-size:10px;
+    font-weight:700;
+    color: var(--cyan);
+  }
+  .badge .big{ font-size:16px; display:block; margin-bottom:2px;}
+
+  .footer-links{
+    text-align:center;
+    margin-top:22px;
+    padding-bottom: 10px;
+  }
+  .footer-links a{
+    color: var(--blue-mid);
+    font-weight:700;
+    font-size:13px;
+    text-decoration:none;
+  }
+  .social-row{
+    display:flex;
+    justify-content:center;
+    gap:12px;
+    margin-top:14px;
+  }
+  .social-btn{
+    width:38px; height:38px;
+    border-radius:50%;
+    background: #F1F6FA;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:16px;
+    color: var(--navy);
+    cursor:pointer;
+    border:1px solid #E1EBF1;
+    transition: all 0.2s;
+  }
+  .social-btn:active{ background: var(--blue-light); color:#fff; }
+
+  .made-in{
+    text-align:center;
+    font-size:10px;
+    color:#B7C4CE;
+    margin-top:18px;
+  }
+
+  /* ===== ADMIN / DEMO FLOATING BUTTON ===== */
+  .admin-fab{
+    position:fixed;
+    bottom:18px;
+    right: calc(50% - 230px + 16px);
+    width:48px; height:48px;
+    border-radius:50%;
+    background: var(--navy);
+    color: var(--gold);
+    border:2px solid var(--gold);
+    font-size:20px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+    cursor:pointer;
+    z-index:50;
+  }
+  @media (max-width: 460px){
+    .admin-fab{ right:16px; }
+  }
+
+  .admin-panel{
+    position:fixed;
+    bottom:0; left:0; right:0;
+    background:#fff;
+    z-index:60;
+    border-radius: 22px 22px 0 0;
+    box-shadow: 0 -10px 30px rgba(0,0,0,0.25);
+    padding: 18px 20px 26px;
+    transform: translateY(110%);
+    transition: transform 0.3s ease;
+    max-width:460px;
+    margin:0 auto;
+  }
+  .admin-panel.open{ transform: translateY(0); }
+
+  .admin-handle{
+    width:40px; height:4px;
+    background:#E0E6EB;
+    border-radius:4px;
+    margin: 0 auto 14px;
+  }
+
+  .admin-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:14px;
+  }
+  .admin-header h3{
+    margin:0;
+    font-size:15px;
+    color:var(--navy);
+  }
+  .admin-close{
+    background:none;
+    border:none;
+    font-size:20px;
+    color:#9AACBC;
+    cursor:pointer;
+  }
+
+  .pkg-option{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:12px 14px;
+    border-radius: var(--radius-sm);
+    border: 1.5px solid #E6EEF3;
+    margin-bottom:9px;
+    cursor:pointer;
+    font-size:13px;
+  }
+  .pkg-option.active{
+    border-color: var(--blue-mid);
+    background: #EEF6FC;
+  }
+  .pkg-option .pname{ font-weight:700; color:var(--navy); }
+  .pkg-option .pdesc{ font-size:10.5px; color:var(--ink-soft); }
+  .pkg-option .pdon{ font-weight:800; color:#1E7A46; font-size:13px; }
+
+  .overlay{
+    position:fixed;
+    inset:0;
+    background: rgba(10,25,47,0.4);
+    z-index:55;
+    opacity:0;
+    pointer-events:none;
+    transition: opacity 0.3s ease;
+  }
+  .overlay.open{ opacity:1; pointer-events:auto; }
+
+  .toast{
+    position:fixed;
+    bottom: 90px;
+    left:50%;
+    transform: translateX(-50%) translateY(20px);
+    background: var(--navy);
+    color:#fff;
+    padding: 11px 18px;
+    border-radius: 30px;
+    font-size:12.5px;
+    font-weight:600;
+    opacity:0;
+    pointer-events:none;
+    transition: all 0.3s ease;
+    z-index:100;
+    white-space:nowrap;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+  }
+  .toast.show{
+    opacity:1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<div class="app" id="app">
+
+  <div class="wave-bg"></div>
+
+  <!-- ===== HERO ===== -->
+  <div class="hero">
+    <div class="brand-row">
+      <div class="brand">
+        <div class="brand-logo">💧</div>
+        Free Water Bolivia
+      </div>
+      <div class="status-pill"><span class="dot"></span> Escaneo válido</div>
+    </div>
+
+    <div class="hero-title">¡Gracias por refrescar tu día e impactar tu mundo!</div>
+    <div class="hero-sub">Tu botella acaba de activar un beneficio real. Mira el impacto que generaste hoy 👇</div>
+
+    <div class="sponsor-card">
+      <div class="sponsor-top">
+        <div class="sponsor-logo" id="sponsorLogo" style="background: linear-gradient(135deg,#0057A3,#00A0DF);">TIGO</div>
+        <div class="sponsor-info">
+          <small>Campaña activa · Paquete <span id="pkgNameLabel">Premium</span></small>
+          <strong id="sponsorName">Gracias a Tigo, tu escaneo activó una donación</strong>
+        </div>
+      </div>
+
+      <div class="donation-line">
+        🐾 <span id="donationText">Bs 0,40 donados a la ONG Huellas de Santa Cruz por tu escaneo</span>
+      </div>
+
+      <div class="progress-wrap">
+        <div class="progress-labels">
+          <span>Botellas distribuidas</span>
+          <span><b id="bottleCount">14,320</b> / 20,000</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill" style="width:71.6%;"></div>
+        </div>
+        <div class="progress-foot">🔵 Actualizado en tiempo real desde puntos de activación en Santa Cruz de la Sierra</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== CONTENT ===== -->
+  <div class="content">
+
+    <div class="section-label">Beneficio comercial</div>
+    <div class="section-title">Tu Cupón de Descuento Exclusivo</div>
+
+    <div class="tabs">
+      <div class="tab active" data-merchant="pizza">
+        <span class="tab-icon">🍕</span> Pizza Río
+      </div>
+      <div class="tab" data-merchant="cine">
+        <span class="tab-icon">🎬</span> Multicine
+      </div>
+      <div class="tab" data-merchant="gym">
+        <span class="tab-icon">💪</span> Smart Fit
+      </div>
+    </div>
+
+    <div class="ticket">
+      <div class="ticket-top">
+        <div class="ticket-eyebrow" id="ticketCategory">Gastronomía</div>
+        <div class="ticket-merchant" id="ticketMerchant">Pizza Río</div>
+        <div class="ticket-benefit" id="ticketBenefit">15% de descuento en tu Pizza Mediana, válido de lunes a domingo presentando este cupón en caja.</div>
+      </div>
+      <div class="ticket-perforation"></div>
+      <div class="dashed-line"></div>
+
+      <div class="ticket-bottom">
+        <div class="barcode" id="barcode"></div>
+        <div class="code-row">
+          <div>
+            <div class="code-tag">Código único</div>
+            <div class="code-value" id="couponCode">FW-PIZZA-4821</div>
+          </div>
+          <div class="code-tag" id="pkgTagSmall">Paquete Premium</div>
+        </div>
+        <button class="btn btn-primary" id="copyBtn">Copiar código</button>
+        <div class="validity-note">Válido por 1 uso · Presenta este código en caja antes de pagar</div>
+      </div>
+    </div>
+
+    <!-- ===== TRUST SECTION ===== -->
+    <div class="section-label" style="margin-top:34px;">Transparencia</div>
+    <div class="section-title">Control Sanitario y Calidad</div>
+
+    <div class="trust-card">
+      <div class="trust-title">🛡️ Evidencia Regulatoria</div>
+      <div class="trust-row">
+        <span class="k">Planta embotelladora</span>
+        <span class="v">Naturaleza S.R.L.</span>
+      </div>
+      <div class="trust-row">
+        <span class="k">Registro Sanitario SENASAG</span>
+        <span class="v">RS-EMB-0472/2026</span>
+      </div>
+      <div class="trust-row">
+        <span class="k">Tipo de producto</span>
+        <span class="v">Agua purificada</span>
+      </div>
+      <div class="trust-row">
+        <span class="k">Vigencia del registro</span>
+        <span class="v">Vigente hasta 05/2029</span>
+      </div>
+
+      <div class="badge-row">
+        <div class="badge"><span class="big">✔️</span>Cumple NB 512</div>
+        <div class="badge"><span class="big">🔒</span>Envase sellado</div>
+        <div class="badge"><span class="big">🌎</span>Trazabilidad QR</div>
+      </div>
+    </div>
+
+    <div class="footer-links">
+      <a href="#" onclick="return false;">freewater.bo</a>
+      <div class="social-row">
+        <div class="social-btn">📷</div>
+        <div class="social-btn">📘</div>
+        <div class="social-btn">▶️</div>
+        <div class="social-btn">💬</div>
+      </div>
+    </div>
+
+    <div class="made-in">Free Water Bolivia © 2026 · Publicidad Líquida · Santa Cruz de la Sierra</div>
+  </div>
+
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast">Código copiado ✓</div>
+
+<!-- Admin Overlay -->
+<div class="overlay" id="overlay"></div>
+
+<!-- Admin FAB -->
+<div class="admin-fab" id="adminFab" title="Panel de demostración docente">⚙️</div>
+
+<!-- Admin Panel -->
+<div class="admin-panel" id="adminPanel">
+  <div class="admin-handle"></div>
+  <div class="admin-header">
+    <h3>Panel de demostración (docente)</h3>
+    <button class="admin-close" id="adminClose">✕</button>
+  </div>
+
+  <div class="pkg-option active" data-pkg="basico">
+    <div>
+      <div class="pname">Paquete Básico</div>
+      <div class="pdesc">Sponsor: Banco FIE</div>
+    </div>
+    <div class="pdon">Bs 0,20</div>
+  </div>
+
+  <div class="pkg-option" data-pkg="medio">
+    <div>
+      <div class="pname">Paquete Medio</div>
+      <div class="pdesc">Sponsor: Entel</div>
+    </div>
+    <div class="pdon">Bs 0,30</div>
+  </div>
+
+  <div class="pkg-option" data-pkg="premium">
+    <div>
+      <div class="pname">Paquete Premium</div>
+      <div class="pdesc">Sponsor: Tigo</div>
+    </div>
+    <div class="pdon">Bs 0,40</div>
+  </div>
+</div>
+
+<script>
+(function(){
+
+  /* ============ DATA ============ */
+  var packages = {
+    basico: {
+      sponsor: "Banco FIE",
+      logoText: "FIE",
+      logoBg: "linear-gradient(135deg,#00A651,#6DC067)",
+      donation: "0,20",
+      ngo: "Banco de Alimentos Bolivia",
+      pkgName: "Básico"
+    },
+    medio: {
+      sponsor: "Entel",
+      logoText: "ENTEL",
+      logoBg: "linear-gradient(135deg,#00558C,#0088CC)",
+      donation: "0,30",
+      ngo: "Un Techo para mi País",
+      pkgName: "Medio"
+    },
+    premium: {
+      sponsor: "Tigo",
+      logoText: "TIGO",
+      logoBg: "linear-gradient(135deg,#0057A3,#00A0DF)",
+      donation: "0,40",
+      ngo: "Huellas de Santa Cruz",
+      pkgName: "Premium"
+    }
+  };
+
+  var merchants = {
+    pizza: {
+      category: "Gastronomía",
+      name: "Pizza Río",
+      benefit: "15% de descuento en tu Pizza Mediana, válido de lunes a domingo presentando este cupón en caja.",
+      codePrefix: "PIZZA"
+    },
+    cine: {
+      category: "Entretenimiento",
+      name: "Multicine / Cine Center",
+      benefit: "2x1 en entradas de Lunes a Miércoles, en funciones 2D, presentando este cupón en boletería.",
+      codePrefix: "CINE"
+    },
+    gym: {
+      category: "Salud y bienestar",
+      name: "Smart Fit",
+      benefit: "1 clase grupal gratis + evaluación física sin costo, válido para nuevos usuarios en cualquier sede.",
+      codePrefix: "GYM"
+    }
+  };
+
+  var state = {
+    currentPkg: "premium",
+    currentMerchant: "pizza",
+    bottleCount: 14320,
+    bottleGoal: 20000
+  };
+
+  /* ============ ELEMENTS ============ */
+  var el = {
+    sponsorLogo: document.getElementById('sponsorLogo'),
+    sponsorName: document.getElementById('sponsorName'),
+    donationText: document.getElementById('donationText'),
+    pkgNameLabel: document.getElementById('pkgNameLabel'),
+    bottleCount: document.getElementById('bottleCount'),
+    progressFill: document.getElementById('progressFill'),
+    ticketCategory: document.getElementById('ticketCategory'),
+    ticketMerchant: document.getElementById('ticketMerchant'),
+    ticketBenefit: document.getElementById('ticketBenefit'),
+    couponCode: document.getElementById('couponCode'),
+    pkgTagSmall: document.getElementById('pkgTagSmall'),
+    copyBtn: document.getElementById('copyBtn'),
+    barcode: document.getElementById('barcode'),
+    toast: document.getElementById('toast'),
+    tabs: document.querySelectorAll('.tab'),
+    adminFab: document.getElementById('adminFab'),
+    adminPanel: document.getElementById('adminPanel'),
+    adminClose: document.getElementById('adminClose'),
+    overlay: document.getElementById('overlay'),
+    pkgOptions: document.querySelectorAll('.pkg-option')
+  };
+
+  /* ============ HELPERS ============ */
+  function formatNumber(n){
+    return n.toLocaleString('es-BO');
+  }
+
+  function randomCode(prefix, sponsor){
+    var num = Math.floor(1000 + Math.random() * 8999);
+    return "FW-" + sponsor.toUpperCase() + "-" + num;
+  }
+
+  function buildBarcode(){
+    el.barcode.innerHTML = "";
+    var bars = 46;
+    for(var i=0;i<bars;i++){
+      var bar = document.createElement('span');
+      var h = 14 + Math.floor(Math.random() * 24);
+      var w = Math.random() > 0.75 ? 3 : 2;
+      bar.style.height = h + "px";
+      bar.style.width = w + "px";
+      el.barcode.appendChild(bar);
+    }
+  }
+
+  function showToast(msg){
+    el.toast.textContent = msg;
+    el.toast.classList.add('show');
+    clearTimeout(showToast._t);
+    showToast._t = setTimeout(function(){
+      el.toast.classList.remove('show');
+    }, 1800);
+  }
+
+  /* ============ RENDER: SPONSOR / PACKAGE ============ */
+  function renderPackage(){
+    var pkg = packages[state.currentPkg];
+    el.sponsorLogo.style.background = pkg.logoBg;
+    el.sponsorLogo.textContent = pkg.logoText;
+    el.sponsorName.textContent = "Gracias a " + pkg.sponsor + ", tu escaneo activó una donación";
+    el.donationText.textContent = "Bs " + pkg.donation + " donados a la ONG " + pkg.ngo + " por tu escaneo";
+    el.pkgNameLabel.textContent = pkg.pkgName;
+    el.pkgTagSmall.textContent = "Paquete " + pkg.pkgName;
+
+    // sync coupon code sponsor tag
+    var merch = merchants[state.currentMerchant];
+    el.couponCode.textContent = randomCode(merch.codePrefix, pkg.sponsor.replace(/\s+/g,''));
+
+    // update admin panel active state
+    el.pkgOptions.forEach(function(opt){
+      opt.classList.toggle('active', opt.getAttribute('data-pkg') === state.currentPkg);
+    });
+  }
+
+  /* ============ RENDER: TICKET ============ */
+  function renderTicket(){
+    var merch = merchants[state.currentMerchant];
+    var pkg = packages[state.currentPkg];
+
+    el.ticketCategory.textContent = merch.category;
+    el.ticketMerchant.textContent = merch.name;
+    el.ticketBenefit.textContent = merch.benefit;
+    el.couponCode.textContent = randomCode(merch.codePrefix, pkg.sponsor.replace(/\s+/g,''));
+    buildBarcode();
+
+    el.tabs.forEach(function(t){
+      t.classList.toggle('active', t.getAttribute('data-merchant') === state.currentMerchant);
+    });
+
+    el.copyBtn.textContent = "Copiar código";
+    el.copyBtn.classList.remove('copied');
+  }
+
+  /* ============ COUNTER SIMULATION ============ */
+  function renderCounter(){
+    el.bottleCount.textContent = formatNumber(state.bottleCount);
+    var pct = Math.min(100, (state.bottleCount / state.bottleGoal) * 100);
+    el.progressFill.style.width = pct + "%";
+  }
+
+  function tickCounter(){
+    if(state.bottleCount < state.bottleGoal){
+      var increment = Math.floor(Math.random() * 4) + 1; // 1-4 bottles
+      state.bottleCount = Math.min(state.bottleGoal, state.bottleCount + increment);
+      renderCounter();
+    }
+  }
+
+  setInterval(tickCounter, 3200);
+
+  /* ============ EVENTS: TABS ============ */
+  el.tabs.forEach(function(tab){
+    tab.addEventListener('click', function(){
+      var merchant = tab.getAttribute('data-merchant');
+      if(merchant === state.currentMerchant) return;
+      state.currentMerchant = merchant;
+      renderTicket();
+    });
+  });
+
+  /* ============ EVENTS: COPY BUTTON ============ */
+  el.copyBtn.addEventListener('click', function(){
+    var code = el.couponCode.textContent;
+    var finish = function(){
+      el.copyBtn.textContent = "¡Copiado! Presenta en caja";
+      el.copyBtn.classList.add('copied');
+      showToast("Código " + code + " copiado ✓");
+      setTimeout(function(){
+        el.copyBtn.textContent = "Copiar código";
+        el.copyBtn.classList.remove('copied');
+      }, 2200);
+    };
+
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(code).then(finish).catch(finish);
+    } else {
+      finish();
+    }
+  });
+
+  /* ============ ADMIN PANEL ============ */
+  function openAdmin(){
+    el.adminPanel.classList.add('open');
+    el.overlay.classList.add('open');
+  }
+  function closeAdmin(){
+    el.adminPanel.classList.remove('open');
+    el.overlay.classList.remove('open');
+  }
+
+  el.adminFab.addEventListener('click', openAdmin);
+  el.adminClose.addEventListener('click', closeAdmin);
+  el.overlay.addEventListener('click', closeAdmin);
+
+  el.pkgOptions.forEach(function(opt){
+    opt.addEventListener('click', function(){
+      var pkg = opt.getAttribute('data-pkg');
+      state.currentPkg = pkg;
+      renderPackage();
+      showToast("Paquete cambiado a " + packages[pkg].pkgName);
+      setTimeout(closeAdmin, 350);
+    });
+  });
+
+  /* ============ INIT ============ */
+  renderPackage();
+  renderTicket();
+  renderCounter();
+
+})();
+</script>
+
+</body>
+</html>
